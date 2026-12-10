@@ -1,45 +1,20 @@
 ---
 id: fun-hangman-words
-title: Fun Hangman Words
-stack: python3
+title: A terminal hangman game over a built-in word list
+stack: python
+priority: 3
 status: draft
-description: "A terminal hangman game over a built-in word list"
-acceptance_criteria:
-  - CI is green on main within 2 minutes of a push.
-  - The CLI runs from a clean checkout with python -m fun_hangman_words.cli.
-  - pytest passes locally and in CI.
-  - landing page at landing/index.html for actual software only (never games), a single static file with inline CSS, no build step and no external CDN/fonts/network assets, viewable at /landing/ with python3 -m http.server; it carries the product title, what it is, who it is for, v1-only features, accurate install/run steps from the README, one concrete example and a README link, README.md links to it, and a guard test fails if it is missing or lacks the title or run instructions
+acceptance:
+  - a complete game can be played from stdin/stdout with letter guesses and a miss counter
+  - correct guesses reveal every occurrence of the letter; repeated guesses are rejected without penalty
+  - the 7th wrong guess ends the game in a loss and prints the word; guessing the word ends it in a win
+  - `python3 -m pytest` covers word selection bounds, reveal logic, repeat-guess handling and win/loss transitions
 ---
 
-# Fun Hangman Words
+## What it is
 
-## Problem
+A CLI hangman game: pick a word from a built-in list, guess letters one at a time, track wrong guesses against a 7-miss limit, reveal the word on win or loss.
 
-<!-- What problem does this product solve? One or two paragraphs. -->
+## Prove
 
-## Users
-
-<!-- Who uses it, and in what situation? -->
-
-## Scope (v1)
-
-<!-- Bullet the smallest thing that is useful. Nothing aspirational. -->
-
-## Non-goals
-
-<!-- What this product deliberately does not do. -->
-
-## Acceptance criteria
-
-- [ ] CI is green on `main` within 2 minutes of a push.
-- [ ] The CLI runs from a clean checkout:
-      `PYTHONPATH=src python -m fun_hangman_words.cli Tester`
-- [ ] `python -m pytest` passes locally and in CI.
-- [ ] `README.md` explains how to run it.
-- [ ] landing page at landing/index.html (actual software only, never games): single static file, inline CSS, no build or network assets; title, what it is, who it is for, v1-only features, accurate install/run steps, one example, README link; README.md links to it; guard test
-
-Games are excluded from the landing-page criterion; see the factory backlog template for the classification.
-
-## Open questions
-
-<!-- Anything an agent must not guess about. Ask before building. -->
+Prove: `python3 -m pytest` passes; include a README section with usage examples.
